@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="silkboard_junction.net.xml"/>
+        <route-files value="silkboard_junction.rou.xml"/>
+    </input>
+
+    <output>
+        <netstate-dump value="netstate_dump.xml"/>
+    </output>
+
+    <processing>
+        <time-to-teleport value="300"/>
+        <begin value="0"/>
+        <end value="3600"/>
+        <step-length value="0.1"/>
+    </processing>
+
+    <reporting>
+        <verbose value="false"/>
+        <no-step-log value="true"/>
+    </reporting>
+
+</configuration>

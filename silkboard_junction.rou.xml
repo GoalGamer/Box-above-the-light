@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- Vehicle Types -->
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="20" guiShape="passenger"/>
+    <vType id="auto" accel="1.5" decel="3.0" sigma="0.6" length="3.5" minGap="2.0" maxSpeed="15" guiShape="passenger"/>
+    <vType id="truck" accel="1.2" decel="2.0" sigma="0.4" length="10.0" minGap="3.0" maxSpeed="15" guiShape="truck"/>
+
+    <!-- Route Definitions for Silk Board Junction -->
+    
+    <!-- North to South routes -->
+    <route id="N_to_S_direct" edges="N_to_C_0 C_to_S_0"/>
+    <route id="N_to_S_left" edges="N_to_C_0 C_to_W_0 W_to_C_0"/>
+    <route id="N_to_S_right" edges="N_to_C_0 C_to_E_0 E_to_C_0"/>
+
+    <!-- South to North routes -->
+    <route id="S_to_N_direct" edges="S_to_C_0 C_to_N_0"/>
+    <route id="S_to_N_left" edges="S_to_C_0 C_to_E_0 E_to_C_0"/>
+    <route id="S_to_N_right" edges="S_to_C_0 C_to_W_0 W_to_C_0"/>
+
+    <!-- East to West routes -->
+    <route id="E_to_W_direct" edges="E_to_C_0 C_to_W_0"/>
+    <route id="E_to_W_left" edges="E_to_C_0 C_to_N_0 N_to_C_0"/>
+    <route id="E_to_W_right" edges="E_to_C_0 C_to_S_0 S_to_C_0"/>
+
+    <!-- West to East routes -->
+    <route id="W_to_E_direct" edges="W_to_C_0 C_to_E_0"/>
+    <route id="W_to_E_left" edges="W_to_C_0 C_to_S_0 S_to_C_0"/>
+    <route id="W_to_E_right" edges="W_to_C_0 C_to_N_0 N_to_C_0"/>
+
+    <!-- Circular routes -->
+    <route id="circle_N_E_S_W" edges="N_to_C_0 C_to_E_0 E_to_C_0 C_to_S_0 S_to_C_0 C_to_W_0 W_to_C_0 C_to_N_0"/>
+    <route id="circle_S_E_N_W" edges="S_to_C_0 C_to_E_0 E_to_C_0 C_to_N_0 N_to_C_0 C_to_W_0 W_to_C_0 C_to_S_0"/>
+
+    <!-- Heavy traffic from North (morning rush) -->
+    <vehicle id="car_N_S_001" type="car" route="N_to_S_direct" depart="5" departSpeed="max"/>
+    <vehicle id="car_N_S_002" type="car" route="N_to_S_direct" depart="7" departSpeed="max"/>
+    <vehicle id="auto_N_S_001" type="auto" route="N_to_S_left" depart="6" departSpeed="max"/>
+    <vehicle id="car_N_S_003" type="car" route="N_to_S_direct" depart="8" departSpeed="max"/>
+    <vehicle id="truck_N_S_001" type="truck" route="N_to_S_right" depart="10" departSpeed="max"/>
+    <vehicle id="car_N_S_004" type="car" route="N_to_S_direct" depart="12" departSpeed="max"/>
+    <vehicle id="car_N_S_005" type="car" route="N_to_S_left" depart="14" departSpeed="max"/>
+    <vehicle id="auto_N_S_002" type="auto" route="N_to_S_direct" depart="16" departSpeed="max"/>
+    <vehicle id="car_N_S_006" type="car" route="N_to_S_direct" depart="18" departSpeed="max"/>
+    <vehicle id="car_N_S_007" type="car" route="N_to_S_right" depart="20" departSpeed="max"/>
+    <vehicle id="car_N_S_008" type="car" route="N_to_S_direct" depart="22" departSpeed="max"/>
+    <vehicle id="auto_N_S_003" type="auto" route="N_to_S_left" depart="24" departSpeed="max"/>
+    <vehicle id="car_N_S_009" type="car" route="N_to_S_direct" depart="26" departSpeed="max"/>
+    <vehicle id="truck_N_S_002" type="truck" route="N_to_S_right" depart="28" departSpeed="max"/>
+    <vehicle id="car_N_S_010" type="car" route="N_to_S_direct" depart="30" departSpeed="max"/>
+
+    <!-- Moderate traffic from South -->
+    <vehicle id="car_S_N_001" type="car" route="S_to_N_direct" depart="8" departSpeed="max"/>
+    <vehicle id="auto_S_N_001" type="auto" route="S_to_N_left" depart="10" departSpeed="max"/>
+    <vehicle id="car_S_N_002" type="car" route="S_to_N_direct" depart="13" departSpeed="max"/>
+    <vehicle id="car_S_N_003" type="car" route="S_to_N_right" depart="16" departSpeed="max"/>
+    <vehicle id="truck_S_N_001" type="truck" route="S_to_N_direct" depart="19" departSpeed="max"/>
+    <vehicle id="car_S_N_004" type="car" route="S_to_N_direct" depart="22" departSpeed="max"/>
+    <vehicle id="auto_S_N_002" type="auto" route="S_to_N_left" depart="25" departSpeed="max"/>
+    <vehicle id="car_S_N_005" type="car" route="S_to_N_direct" depart="28" departSpeed="max"/>
+
+    <!-- Heavy traffic from East (IT corridor traffic) -->
+    <vehicle id="car_E_W_001" type="car" route="E_to_W_direct" depart="4" departSpeed="max"/>
+    <vehicle id="car_E_W_002" type="car" route="E_to_W_direct" depart="6" departSpeed="max"/>
+    <vehicle id="auto_E_W_001" type="auto" route="E_to_W_left" depart="8" departSpeed="max"/>
+    <vehicle id="car_E_W_003" type="car" route="E_to_W_direct" depart="9" departSpeed="max"/>
+    <vehicle id="truck_E_W_001" type="truck" route="E_to_W_right" depart="11" departSpeed="max"/>
+    <vehicle id="car_E_W_004" type="car" route="E_to_W_direct" depart="13" departSpeed="max"/>
+    <vehicle id="car_E_W_005" type="car" route="E_to_W_left" depart="15" departSpeed="max"/>
+    <vehicle id="auto_E_W_002" type="auto" route="E_to_W_direct" depart="17" departSpeed="max"/>
+    <vehicle id="car_E_W_006" type="car" route="E_to_W_direct" depart="19" departSpeed="max"/>
+    <vehicle id="car_E_W_007" type="car" route="E_to_W_right" depart="21" departSpeed="max"/>
+    <vehicle id="car_E_W_008" type="car" route="E_to_W_direct" depart="23" departSpeed="max"/>
+    <vehicle id="auto_E_W_003" type="auto" route="E_to_W_left" depart="25" departSpeed="max"/>
+    <vehicle id="car_E_W_009" type="car" route="E_to_W_direct" depart="27" departSpeed="max"/>
+    <vehicle id="truck_E_W_002" type="truck" route="E_to_W_right" depart="29" departSpeed="max"/>
+
+    <!-- Light traffic from West -->
+    <vehicle id="car_W_E_001" type="car" route="W_to_E_direct" depart="9" departSpeed="max"/>
+    <vehicle id="auto_W_E_001" type="auto" route="W_to_E_left" depart="12" departSpeed="max"/>
+    <vehicle id="car_W_E_002" type="car" route="W_to_E_direct" depart="15" departSpeed="max"/>
+    <vehicle id="car_W_E_003" type="car" route="W_to_E_right" depart="18" departSpeed="max"/>
+    <vehicle id="truck_W_E_001" type="truck" route="W_to_E_direct" depart="21" departSpeed="max"/>
+    <vehicle id="car_W_E_004" type="car" route="W_to_E_direct" depart="24" departSpeed="max"/>
+    <vehicle id="auto_W_E_002" type="auto" route="W_to_E_left" depart="27" departSpeed="max"/>
+
+    <!-- Continuous flow - repeat patterns -->
+    <vehicle id="car_N_S_011" type="car" route="N_to_S_direct" depart="35" departSpeed="max"/>
+    <vehicle id="car_N_S_012" type="car" route="N_to_S_left" depart="38" departSpeed="max"/>
+    <vehicle id="auto_N_S_004" type="auto" route="N_to_S_direct" depart="40" departSpeed="max"/>
+    <vehicle id="car_E_W_010" type="car" route="E_to_W_direct" depart="32" departSpeed="max"/>
+    <vehicle id="car_E_W_011" type="car" route="E_to_W_left" depart="35" departSpeed="max"/>
+    <vehicle id="truck_E_W_003" type="truck" route="E_to_W_direct" depart="37" departSpeed="max"/>
+    <vehicle id="car_S_N_006" type="car" route="S_to_N_direct" depart="33" departSpeed="max"/>
+    <vehicle id="car_S_N_007" type="car" route="S_to_N_left" depart="36" departSpeed="max"/>
+    <vehicle id="auto_S_N_003" type="auto" route="S_to_N_direct" depart="39" departSpeed="max"/>
+    <vehicle id="car_W_E_005" type="car" route="W_to_E_direct" depart="34" departSpeed="max"/>
+    <vehicle id="car_W_E_006" type="car" route="W_to_E_right" depart="37" departSpeed="max"/>
+    <vehicle id="truck_W_E_002" type="truck" route="W_to_E_direct" depart="40" departSpeed="max"/>
+
+</routes>
